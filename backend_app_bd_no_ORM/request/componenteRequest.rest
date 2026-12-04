@@ -1,0 +1,63 @@
+GET http://localhost:3000/api/componentes
+
+###
+
+GET http://localhost:3000/api/componentes?listado=true
+
+
+###
+
+GET http://localhost:3000/api/componentes?grafica=true
+
+### 
+
+GET http://localhost:3000/api/componentes/2?relations=true
+
+### 
+
+GET http://localhost:3000/api/componentes/2
+
+
+###
+
+GET http://localhost:3000/api/tipos
+
+###
+
+GET http://localhost:3000/api/tipos/4
+
+### Insercion en tipos
+
+POST http://localhost:3000/api/tipos
+Content-Type: application/json
+
+{ 
+    "idtipo" : null,
+    "tipo" : "monitor",
+    "descripcion" : "Monitores a tutiplen"
+}
+
+### Update (PUT): el identificador se toma de la URL
+
+PUT http://localhost:3000/api/tipos/8
+Content-Type: application/json
+
+{ 
+    "tipo" : "CABLE",
+    "descripcion" : "Cables de todo tipo"
+}
+
+###
+DELETE http://localhost:3000/api/tipos/4
+
+### Alta de componente: precio numérico no negativo con hasta dos decimales
+
+POST http://localhost:3000/api/componentes
+Content-Type: application/json
+
+{
+    "nombre": "Cable",
+    "descripcion": "Cable de red",
+    "precio": 12.50,
+    "idtipo": 1
+}

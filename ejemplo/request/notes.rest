@@ -1,0 +1,31 @@
+### Recuperar todas las notas
+GET http://localhost:3001/api/notes
+
+### Recuperar una nota por su id
+GET http://localhost:3001/api/notes/2
+
+### Prueba de llamada que devuelve 404 Not Found
+GET http://localhost:3001/api/notes/404
+
+### Eliminar una nota por su id
+DELETE http://localhost:3001/api/notes/2
+
+###
+POST http://localhost:3001/api/notes
+Content-Type: application/json
+
+{
+    "a": 1,
+    "b": false,
+    "c" : [1,2,3]
+}
+
+###
+POST http://localhost:3001/api/notes
+Content-Type: text/plain
+
+{
+    "a": 1,
+    "b": false,
+    "c" : [1,2,3]
+}
