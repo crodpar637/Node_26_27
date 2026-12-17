@@ -7,7 +7,7 @@ class ComponenteController {
   // Handles retrieval of all components based on query parameters
   async getAllComponente(req, res) {
     try {
-      const { listado, grafica } = req.query; // Extract query parameters to determine the type of response
+      const { listado, grafica, idtipo } = req.query; // Extract query parameters to determine the type of response
 
       if (listado) {
         // Fetch a list of components if 'listado' is true
@@ -25,6 +25,14 @@ class ComponenteController {
           datos: data,
           mensaje: "Datos para gráfica de componentes recuperado",
         });
+      } else if (idtipo) {
+        // Fetch data para un idtipo recibido en la query string
+        const data = await componenteService.getAllComponenteByIdtipo(idtipo);
+        res.json({
+          ok: true,
+          datos: data,
+          mensaje: "Datos de componentes de un tipo recuperados",
+        });
       } else {
         // Fetch all components if no specific parameter is provided
         const data = await componenteService.getAllComponente();
@@ -36,13 +44,11 @@ class ComponenteController {
       }
     } catch (err) {
       // Handle errors during the service call
-      res
-        .status(500)
-        .json({
-          ok: false,
-          datos: null,
-          mensaje: `Error al recuperar los datos: ${req.originalUrl}`,
-        });
+      res.status(500).json({
+        ok: false,
+        datos: null,
+        mensaje: `Error al recuperar los datos: ${req.originalUrl}`,
+      });
     }
   }
 
@@ -52,13 +58,11 @@ class ComponenteController {
       const { relations } = req.query; // Determine if related data should be fetched
       const componenteId = req.params.id; // Extract component ID from the request URL
       if (!idValido(componenteId)) {
-        return res
-          .status(400)
-          .json({
-            ok: false,
-            datos: null,
-            mensaje: "El id del componente debe ser un entero positivo",
-          });
+        return res.status(400).json({
+          ok: false,
+          datos: null,
+          mensaje: "El id del componente debe ser un entero positivo",
+        });
       }
 
       if (relations) {
@@ -67,13 +71,11 @@ class ComponenteController {
           await componenteService.getComponenteByIdRelations(componenteId);
         if (!componente) {
           // Handle case where the component is not found
-          res
-            .status(404)
-            .json({
-              ok: false,
-              datos: null,
-              mensaje: `Componente no encontrado: ${componenteId}`,
-            });
+          res.status(404).json({
+            ok: false,
+            datos: null,
+            mensaje: `Componente no encontrado: ${componenteId}`,
+          });
         } else {
           res.json({
             ok: true,
@@ -87,13 +89,11 @@ class ComponenteController {
           await componenteService.getComponenteById(componenteId);
         if (!componente) {
           // Handle case where the component is not found
-          res
-            .status(404)
-            .json({
-              ok: false,
-              datos: null,
-              mensaje: `Componente no encontrado: ${componenteId}`,
-            });
+          res.status(404).json({
+            ok: false,
+            datos: null,
+            mensaje: `Componente no encontrado: ${componenteId}`,
+          });
         } else {
           res.json({
             ok: true,
@@ -104,13 +104,11 @@ class ComponenteController {
       }
     } catch (err) {
       // Handle errors during the service call
-      res
-        .status(500)
-        .json({
-          ok: false,
-          datos: null,
-          mensaje: `Error al recuperar los datos: ${req.originalUrl}`,
-        });
+      res.status(500).json({
+        ok: false,
+        datos: null,
+        mensaje: `Error al recuperar los datos: ${req.originalUrl}`,
+      });
     }
   }
 
@@ -123,47 +121,39 @@ class ComponenteController {
         return res.status(400).json({ ok: false, datos: null, mensaje: error });
       }
       const result = await componenteService.createComponente(componenteData); // Call service to create the component
-      res
-        .status(201)
-        .json({
-          ok: true,
-          datos: { insertId: result.insertId },
-          mensaje: "Componente dado de alta",
-        });
+      res.status(201).json({
+        ok: true,
+        datos: { insertId: result.insertId },
+        mensaje: "Componente dado de alta",
+      });
     } catch (err) {
       // Handle errors during the creation process
-      res
-        .status(500)
-        .json({
-          ok: false,
-          datos: null,
-          mensaje: `Error al insertar el componente: ${req.originalUrl}`,
-        });
+      res.status(500).json({
+        ok: false,
+        datos: null,
+        mensaje: `Error al insertar el componente: ${req.originalUrl}`,
+      });
     }
   }
 
   // Handles updating of a component by its ID (implementation pending)
   async updateComponente(req, res) {
     if (!idValido(req.params.id)) {
-      return res
-        .status(400)
-        .json({
-          ok: false,
-          datos: null,
-          mensaje: "El id del componente debe ser un entero positivo",
-        });
+      return res.status(400).json({
+        ok: false,
+        datos: null,
+        mensaje: "El id del componente debe ser un entero positivo",
+      });
     }
     const error = validarComponente(req.body);
     if (error) {
       return res.status(400).json({ ok: false, datos: null, mensaje: error });
     }
-    res
-      .status(501)
-      .json({
-        ok: false,
-        datos: null,
-        mensaje: "Actualización de componentes no implementada",
-      });
+    res.status(501).json({
+      ok: false,
+      datos: null,
+      mensaje: "Actualización de componentes no implementada",
+    });
   }
 
   // Handles deletion of a component by its ID
@@ -171,34 +161,28 @@ class ComponenteController {
     try {
       const componenteId = req.params.id; // Extract component ID from the request URL
       if (!idValido(componenteId)) {
-        return res
-          .status(400)
-          .json({
-            ok: false,
-            datos: null,
-            mensaje: "El id del componente debe ser un entero positivo",
-          });
+        return res.status(400).json({
+          ok: false,
+          datos: null,
+          mensaje: "El id del componente debe ser un entero positivo",
+        });
       }
       const numFilas = await componenteService.deleteComponente(componenteId);
       if (numFilas === 0) {
-        return res
-          .status(404)
-          .json({
-            ok: false,
-            datos: null,
-            mensaje: `Componente no encontrado: ${componenteId}`,
-          });
+        return res.status(404).json({
+          ok: false,
+          datos: null,
+          mensaje: `Componente no encontrado: ${componenteId}`,
+        });
       }
       res.status(204).end();
     } catch (err) {
       // Handle errors during the deletion process
-      res
-        .status(500)
-        .json({
-          ok: false,
-          datos: null,
-          mensaje: "Error interno del servidor",
-        });
+      res.status(500).json({
+        ok: false,
+        datos: null,
+        mensaje: "Error interno del servidor",
+      });
     }
   }
 }

@@ -119,9 +119,9 @@ class Empresa {
     async listadoPorTipo(idTipo){
         let datos = new FormData();
 
-        datos.append("idtipo",idTipo);
+        datos.append("idtipo", idTipo);
 
-        let respuesta = await peticionGET("get_componentes_por_tipo.php", datos);
+        let respuesta = await peticionGET(`/componentes`, datos);
 
         return respuesta;
     }

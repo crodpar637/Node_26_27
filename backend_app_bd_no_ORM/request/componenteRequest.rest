@@ -4,6 +4,9 @@ GET http://localhost:3000/api/componentes
 
 GET http://localhost:3000/api/componentes?listado=true
 
+###
+
+GET http://localhost:3000/api/componentes?idtipo=2
 
 ###
 

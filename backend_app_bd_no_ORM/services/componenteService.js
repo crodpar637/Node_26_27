@@ -34,6 +34,16 @@ class ComponenteService {
         }
     }
 
+   
+    async getAllComponenteByIdtipo(idtipo) {
+        try {
+            const data = await componenteModel.getAllComponenteByIdtipo(idtipo);
+            return data;
+        } catch (err) {
+            throw err;
+        }
+    }
+
     // Creates a new component and validates the data before saving it
     async createComponente(componenteData) {
         try {

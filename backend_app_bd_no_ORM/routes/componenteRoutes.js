@@ -5,6 +5,7 @@ const componenteController = require('../controllers/componenteController');
 
 router.get('/', componenteController.getAllComponente);
 router.get('/:id', componenteController.getComponenteById);
+// router.get('/tipo/:idtipo', componenteController.getComponenteByTipoId);
 router.post('/', componenteController.createComponente);
 router.put('/:id', componenteController.updateComponente);
 router.delete('/:id', componenteController.deleteComponente);

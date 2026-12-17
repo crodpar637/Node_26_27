@@ -44,6 +44,22 @@ class ComponenteModel {
       throw err;
     }
   }
+  
+  async getAllComponenteByIdtipo(idtipo) {
+    const query =
+      `SELECT c.*, t.tipo, t.descripcion as tipo_descripcion 
+       FROM componente c JOIN tipo t 
+       ON c.idtipo = t.idtipo 
+       WHERE t.idtipo =${idtipo} `;
+    try {
+      // Usamos await para obtener los datos de la consulta
+      const [result] = await db.promise().query(query); // Usamos promise() para que query sea compatible con promesas
+      return result;
+    } catch (err) {
+      logErrorSQL(err);
+      throw err;
+    }
+  }
 
   // Método para crear un componente (insertar en la base de datos)
   async createComponente(componenteData) {
